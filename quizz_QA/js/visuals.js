@@ -2,10 +2,49 @@
 (function(Quiz){
  'use strict';
  const $=Quiz.Util.porId;
- let goTimer=null;
- function ocultar(){clearTimeout(goTimer);goTimer=null;$('cuenta-capa').hidden=true;$('cuenta-capa').classList.remove('go');Quiz.Interactivos.cancelarArrastre();}
- function alCambiarPantalla(nombre){ocultar();document.body.dataset.screen=nombre;}
- function actualizarCuenta(segundos){const r=Quiz.Estado.ronda;if(!r||r.fase!==Quiz.FASES.LECTURA)return;const overlay=$('cuenta-capa');if(segundos>0&&segundos<=2){overlay.hidden=false;overlay.classList.remove('go');const palabra=segundos>1?'PREPARADOS…':'LISTOS…';if($('cuenta-palabra').textContent!==palabra)$('cuenta-palabra').textContent=palabra;}}
- function pulsen(){clearTimeout(goTimer);const overlay=$('cuenta-capa');overlay.hidden=false;overlay.classList.add('go');$('cuenta-palabra').textContent='¡PULSEN!';goTimer=setTimeout(ocultar,600);}
+ const overlay = $('cuenta-capa');
+ const palabra = $('cuenta-palabra');
+ let goTimer = null;
+
+ function ocultarCuenta() {
+   clearTimeout(goTimer);
+   goTimer = null;
+   overlay.hidden = true;
+   overlay.classList.remove('go');
+ }
+
+ function alCambiarPantalla(nombre) {
+   ocultarCuenta();
+   Quiz.Interactivos.cancelarArrastre();
+   document.body.dataset.screen = nombre;
+ }
+
+ function actualizarCuenta(segundos) {
+   const ronda = Quiz.Estado.ronda;
+   if (!ronda || ronda.fase !== Quiz.FASES.LECTURA || segundos <= 0 || segundos > 2) return;
+   const texto = segundos > 1 ? 'PREPARADOS…' : 'LISTOS…';
+   if (palabra.textContent !== texto) palabra.textContent = texto;
+   overlay.hidden = false;
+ }
+
+ function pulsen() {
+   clearTimeout(goTimer);
+   palabra.textContent = '¡PULSEN!';
+   overlay.classList.add('go');
+   overlay.hidden = false;
+   goTimer = setTimeout(ocultarCuenta, 600);
+ }
+
+ const app = $('app');
+ function ajustarEscena() {
+   const altoDisponible = Math.max(1, document.documentElement.clientHeight - 2);
+   const escala = Math.min(1, altoDisponible / app.offsetHeight);
+   app.style.setProperty('--escala-juego', escala);
+ }
+
+ new ResizeObserver(() => requestAnimationFrame(ajustarEscena)).observe(app);
+ window.addEventListener('resize', ajustarEscena);
+ ajustarEscena();
+
  Quiz.Estudio={actualizarCuenta,pulsen,alCambiarPantalla};
 })(window.Quiz);

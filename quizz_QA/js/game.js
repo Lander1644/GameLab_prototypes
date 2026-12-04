@@ -91,11 +91,11 @@
   function alTerminarLectura() {
     const ronda = Quiz.Estado.ronda;
     if (!ronda || ronda.fase !== FASES.LECTURA) { return; }
-    if (Quiz.Estudio) Quiz.Estudio.pulsen();
     const t = Quiz.Estado.jugadores.map(function (j) { return j.tecla.toUpperCase(); });
-    Quiz.Pantallas.mostrarMensaje('¡PULSEN! ' + Quiz.Estado.jugadores[0].nombre + ': ' + t[0] +
+    Quiz.Pantallas.mostrarMensaje('Presiona tu tecla. ' + Quiz.Estado.jugadores[0].nombre + ': ' + t[0] +
       '   |   ' + Quiz.Estado.jugadores[1].nombre + ': ' + t[1], 'pulsador');
     Quiz.Pulsadores.activarPulsadores([0, 1]);
+    if (Quiz.Estudio) Quiz.Estudio.pulsen();
   }
 
   /**
