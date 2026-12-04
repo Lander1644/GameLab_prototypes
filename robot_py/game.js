@@ -31,12 +31,13 @@
 
   let lvlIndex = 0, level = LEVELS[0];
   let view = null, animTimer = null, running = false;
-  let stars = loadJSON(STORE), drafts = loadJSON(DRAFTS);
+  let stars = {}, drafts = loadJSON(DRAFTS);
+  try { localStorage.removeItem(STORE); } catch (e) { /* ignorar */ }
 
   // El almacenamiento del navegador puede no estar disponible (modo privado, etc.): el juego sigue igual
   function loadJSON(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
   function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-  function saveStars() { saveJSON(STORE, stars); }
+  function saveStars() { /* las estrellas solo viven en memoria: al salir del juego se borran */ }
   function saveDraft() { drafts[lvlIndex] = $('code').value; saveJSON(DRAFTS, drafts); }
 
   /* ---------- Vista (estado que se dibuja; se reconstruye al reproducir la traza) ---------- */

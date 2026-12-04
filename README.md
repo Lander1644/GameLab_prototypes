@@ -13,7 +13,7 @@ Pequeños juegos que se ejecutan **localmente en el navegador**, sin instalar na
 
 | Juego | Carpeta | De qué trata |
 |---|---|---|
-| ☢️ Estabiliza el reactor | `reactor/` | Controla barras y refrigerante con las palancas, y responde a las señales (apagón, fuga, pico, calor) con procedimientos en una terminal: `boro`, `desviar_vapor`, `aislar_fuga`, `diesel`, `enfriar_residual`. El SCRAM inicia una fase de enfriamiento hasta parada fría. 3 dificultades. |
+| ☢️ Estabiliza el reactor | `reactor/` | Controla barras de control y refrigerante para dar la potencia que pide la red sin que el núcleo se sobrecaliente. 3 dificultades, eventos aleatorios (fugas, picos, cambios de demanda). |
 | 🧩 Programa al robot | `robot2/` | Versión con bloques estilo Scratch que se **arrastran y sueltan**: bucles «repetir» (for) y «mientras» (while) con condiciones, y un bloque **«Romper»** para abrirse paso entre rocas (los muros de acero no se rompen). 8 niveles. Las estrellas dependen de cuántos bloques uses frente a la solución de referencia del nivel (3★ = igual o menos; 2★ = hasta 1,5 veces; 1★ = el resto). |
 | 🐍 Programa al robot en Python | `robot_py/` | Misma aventura que el robot de bloques, pero escribiendo **Python real** (`for`, `while`, `if`) en un editor. Funciona sin internet: el intérprete Skulpt viaja en `robot_py/lib/`. 6 niveles. |
 | 🧪 Duelo de Química Aplicada | `quizz_QA/` | Quiz para dos jugadores con pulsadores de teclado (A / L): 10 preguntas de un banco de 30, robo de pregunta y desempate. |
@@ -26,7 +26,7 @@ Controles: los juegos se pueden jugar con mouse/táctil; el teclado está explic
 ```
 index.html          menú principal
 shared/style.css    estilos comunes
-reactor/            sim.js (física, sin DOM) · commands.js (terminal, sin DOM) · game.js (dibujo y controles) · index.html · reactor.css
+reactor/            sim.js (física, sin DOM) · game.js (dibujo y controles) · index.html · reactor.css
 robot2/             logic.js (reglas) · levels.js (mapas) · game.js (interfaz, bloques arrastrables) · index.html · robot2.css
 quizz_QA/           quiz de dos jugadores (index.html · style.css · js/ con un módulo por tema; ver su README)
 lactolab/           escape room de biotecnología (index.html · gráficos vectoriales · música y efectos locales)
@@ -46,5 +46,5 @@ Las pruebas necesitan [Node.js](https://nodejs.org) (solo para desarrollar; para
 ## Notas
 
 - Todo usa HTML + CSS + JavaScript sin librerías ni internet, así funciona aunque el wifi de la feria falle.
-- El progreso del robot (estrellas) se guarda en el navegador de cada computadora.
+- Las estrellas de los juegos del robot **no se guardan**: se borran al salir del juego (Menú, recargar o cerrar la pestaña).
 - El reactor es una simulación **simplificada y acelerada** con fines divulgativos; un reactor real es mucho más lento y tiene muchas capas de seguridad.

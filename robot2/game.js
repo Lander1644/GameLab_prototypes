@@ -22,10 +22,9 @@
 
   /* ---------- Progreso (si el navegador lo permite) ---------- */
 
-  function loadStars() {
-    try { const a = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(a) ? a : []; } catch (e) { return []; }
-  }
-  function saveStars() { try { localStorage.setItem(STORE, JSON.stringify(stars)); } catch (e) { /* sin almacenamiento: no pasa nada */ } }
+  // Las estrellas viven solo en memoria: al salir del juego (Menú, recargar, cerrar) se borran
+  function loadStars() { try { localStorage.removeItem(STORE); } catch (e) { /* ignorar */ } return []; }
+  function saveStars() { /* sin persistencia a propósito */ }
 
   /* ---------- Niveles ---------- */
 
